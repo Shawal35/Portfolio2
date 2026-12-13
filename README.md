@@ -33,6 +33,10 @@ Common edits:
 | Typed phrases in the hero | `hero.typedPhrases` |
 | Add a job | Append an object to `experience.roles` |
 | Section order and nav labels | `sections` |
+| Skill cards, bento sizes and animations | `skills.groups` (`size`, `visual`, `proof`) |
+| "Shipped to production" markers on skills | `skills.production` |
+| Which GitHub repositories are shown, and in what order | `github.featured` (names as on GitHub) and `github.perPage` |
+| Availability, response time and "I can help with" in Contact | `contact.availability`, `contact.responseTime`, `contact.helpWith` |
 
 Empty strings mean "not available yet". Search the file for `TODO` to find them; the UI hides
 those elements until they are filled in.

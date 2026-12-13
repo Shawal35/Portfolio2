@@ -16,17 +16,20 @@ import {
   Wrench,
 } from 'lucide-react';
 import {
+  SiCplusplus,
   SiFastapi,
   SiGit,
   SiGithub,
   SiJavascript,
   SiJupyter,
   SiLangchain,
+  SiLanggraph,
   SiLinux,
   SiMlflow,
   SiMysql,
   SiNodedotjs,
   SiOpencv,
+  SiOpenjdk,
   SiPandas,
   SiPostman,
   SiPython,
@@ -36,6 +39,7 @@ import {
   SiSqlite,
   SiStreamlit,
   SiTensorflow,
+  SiYolo,
 } from 'react-icons/si';
 
 // Icon keys used in src/data/portfolio.js. Add a key here to use a new icon.
@@ -78,4 +82,34 @@ export const brandIcons = {
   sqlite: SiSqlite,
   streamlit: SiStreamlit,
   tensorflow: SiTensorflow,
+};
+
+// Brand icons shown inside skill chips and tool tiles, keyed by the exact skill
+// name used in `skills.groups`. Skills without an entry simply show no icon.
+export const skillIcons = {
+  'C++': SiCplusplus,
+  FastAPI: SiFastapi,
+  Git: SiGit,
+  GitHub: SiGithub,
+  Java: SiOpenjdk,
+  JavaScript: SiJavascript,
+  Jupyter: SiJupyter,
+  LangChain: SiLangchain,
+  LangGraph: SiLanggraph,
+  Linux: SiLinux,
+  MLflow: SiMlflow,
+  MySQL: SiMysql,
+  'Node.js': SiNodedotjs,
+  OpenCV: SiOpencv,
+  pandas: SiPandas,
+  Postman: SiPostman,
+  Python: SiPython,
+  PyTorch: SiPytorch,
+  React: SiReact,
+  'scikit-learn': SiScikitlearn,
+  SQL: Database,
+  SQLite: SiSqlite,
+  'Streamlit Dashboards': SiStreamlit,
+  TensorFlow: SiTensorflow,
+  YOLO: SiYolo,
 };

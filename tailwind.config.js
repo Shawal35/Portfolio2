@@ -80,6 +80,47 @@ export default {
           from: { transform: 'translate3d(-100%, 0, 0)' },
           to: { transform: 'translate3d(100%, 0, 0)' },
         },
+        // A dash travelling along an SVG path drawn with pathLength="100".
+        packet: {
+          from: { strokeDashoffset: '15' },
+          to: { strokeDashoffset: '-100' },
+        },
+        patch: {
+          '0%, 100%': { opacity: '0.1' },
+          '50%': { opacity: '0.85' },
+        },
+        // Moves an element across its parent, then fades out and waits.
+        travel: {
+          '0%': { transform: 'translate3d(0, 0, 0)', opacity: '0' },
+          '6%': { opacity: '1' },
+          '75%': { transform: 'translate3d(100%, 0, 0)', opacity: '1' },
+          '88%, 100%': { transform: 'translate3d(100%, 0, 0)', opacity: '0' },
+        },
+        flow: {
+          '0%': { transform: 'translate3d(0, 0, 0)', opacity: '0' },
+          '15%, 85%': { opacity: '1' },
+          '100%': { transform: 'translate3d(100%, 0, 0)', opacity: '0' },
+        },
+        stage: {
+          '0%, 20%': {
+            borderColor: 'rgb(var(--c-accent) / 0.75)',
+            color: 'rgb(var(--c-ink))',
+            boxShadow: '0 0 18px -4px rgb(var(--c-accent) / 0.65)',
+          },
+          '28%, 100%': {
+            borderColor: 'rgb(var(--c-line) / 0.2)',
+            color: 'rgb(var(--c-muted))',
+            boxShadow: '0 0 0 0 rgb(var(--c-accent) / 0)',
+          },
+        },
+        'log-scroll': {
+          from: { transform: 'translate3d(0, 0, 0)' },
+          to: { transform: 'translate3d(0, -50%, 0)' },
+        },
+        'soft-pulse': {
+          '0%, 100%': { opacity: '0.35' },
+          '50%': { opacity: '0.9' },
+        },
       },
       animation: {
         'blob-a': 'blob-a 22s ease-in-out infinite',
@@ -90,6 +131,13 @@ export default {
         float: 'float 7s ease-in-out infinite',
         'scroll-dot': 'scroll-dot 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite',
         shimmer: 'shimmer 1.6s linear infinite',
+        packet: 'packet 2.6s linear infinite',
+        patch: 'patch 3.4s ease-in-out infinite',
+        travel: 'travel 4s linear infinite',
+        flow: 'flow 2.4s linear infinite',
+        stage: 'stage 4s linear infinite',
+        'log-scroll': 'log-scroll 10s linear infinite',
+        'soft-pulse': 'soft-pulse 2.6s ease-in-out infinite',
       },
     },
   },

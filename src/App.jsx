@@ -1,7 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig } from 'framer-motion';
 import Background from './components/layout/Background';
-import CursorGlow from './components/layout/CursorGlow';
 import Footer from './components/layout/Footer';
 import Navbar from './components/layout/Navbar';
 import Preloader from './components/layout/Preloader';
@@ -93,7 +92,6 @@ export default function App() {
       <AnimatePresence>{introPlaying && <Preloader onDone={finishIntro} />}</AnimatePresence>
 
       <Background />
-      <CursorGlow />
       <ScrollProgress />
       <Navbar />
 

@@ -1,14 +1,26 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, CircleAlert, LoaderCircle, Mail, Phone, Send } from 'lucide-react';
+import {
+  ArrowUpRight,
+  AtSign,
+  CircleAlert,
+  Clock,
+  LoaderCircle,
+  Mail,
+  MapPin,
+  MessageSquareText,
+  Phone,
+  Send,
+  User,
+} from 'lucide-react';
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa6';
-import { contact, links } from '../../data/portfolio';
+import { contact, links, site } from '../../data/portfolio';
 import Button from '../ui/Button';
 import { EASE } from '../ui/cn';
 import CopyButton from '../ui/CopyButton';
 import FormField from '../ui/FormField';
 import GlassCard from '../ui/GlassCard';
-import { Reveal, RevealGroup, RevealItem } from '../ui/Reveal';
+import { Reveal } from '../ui/Reveal';
 import Section from '../ui/Section';
 
 const FORM_ENDPOINT = import.meta.env.VITE_FORMSPREE_ENDPOINT;
@@ -58,24 +70,105 @@ function validate(values) {
   return errors;
 }
 
+// --- Availability -----------------------------------------------------------
+
+const formatTime = (timeZone) =>
+  new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    hour: 'numeric',
+    minute: '2-digit',
+    timeZoneName: 'short',
+  }).format(new Date());
+
+// The owner's local time, refreshed every 30 seconds.
+function useLocalTime(timeZone) {
+  const [time, setTime] = useState(() => formatTime(timeZone));
+
+  useEffect(() => {
+    const timer = setInterval(() => setTime(formatTime(timeZone)), 30000);
+    return () => clearInterval(timer);
+  }, [timeZone]);
+
+  return time;
+}
+
+function InfoRow({ icon: Icon, children }) {
+  return (
+    <li className="flex items-center gap-3 text-sm text-muted">
+      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line/15 bg-raised/50 text-accent">
+        <Icon size={15} aria-hidden="true" />
+      </span>
+      <span className="min-w-0">{children}</span>
+    </li>
+  );
+}
+
+function AvailabilityCard() {
+  const time = useLocalTime(contact.timeZone);
+
+  return (
+    <GlassCard className="flex flex-1 flex-col overflow-hidden p-6 sm:p-7">
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-br from-accent/20 via-accent2/10 to-transparent [mask-image:linear-gradient(#000_30%,transparent)]"
+      />
+
+      <div className="relative flex flex-1 flex-col">
+        {contact.availability && (
+          <span className="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-500">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inset-0 rounded-full bg-emerald-500 motion-safe:animate-ping" />
+              <span className="relative h-2 w-2 rounded-full bg-emerald-500" />
+            </span>
+            {contact.availability}
+          </span>
+        )}
+
+        <ul className="mt-6 space-y-3">
+          <InfoRow icon={MapPin}>{site.location}</InfoRow>
+          <InfoRow icon={Clock}>
+            <span className="text-ink">{time}</span> local time
+          </InfoRow>
+        </ul>
+
+        {contact.helpWith?.length > 0 && (
+          <div className="mt-auto pt-7">
+            <p className="font-mono text-xs text-muted">I can help with</p>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {contact.helpWith.map((item) => (
+                <li
+                  key={item}
+                  className="rounded-lg border border-accent/25 bg-accent/[0.07] px-2.5 py-1 font-mono text-xs leading-5 text-ink"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </GlassCard>
+  );
+}
+
+// --- Channels ---------------------------------------------------------------
+
 function ChannelCard({ label, value, href, icon: Icon, external, copyable }) {
   const externalProps = external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
 
   return (
-    <GlassCard interactive className="group flex items-center gap-4 p-5">
+    <GlassCard interactive className="group flex items-center gap-4 px-4 py-3.5 sm:px-5">
       {/* The icon tile is dropped on very narrow screens so the address fits on one line. */}
-      <span className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent transition-colors duration-300 group-hover:bg-accent-gradient group-hover:text-on-accent min-[400px]:inline-flex">
-        <Icon size={22} aria-hidden="true" />
+      <span className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent transition-colors duration-300 group-hover:bg-accent-gradient group-hover:text-on-accent min-[400px]:inline-flex">
+        <Icon size={19} aria-hidden="true" />
       </span>
       <a
         href={href}
         {...externalProps}
         className="min-w-0 flex-1 after:absolute after:inset-0 after:rounded-[inherit]"
       >
-        <span className="block font-mono text-xs text-muted">{label}</span>
-        <span className="mt-0.5 block break-all font-display text-[15px] font-semibold text-ink sm:text-base">
-          {value}
-        </span>
+        <span className="block font-mono text-[11px] text-muted">{label}</span>
+        <span className="block break-all font-display text-[15px] font-semibold text-ink">{value}</span>
       </a>
       {copyable ? (
         <CopyButton
@@ -85,7 +178,7 @@ function ChannelCard({ label, value, href, icon: Icon, external, copyable }) {
         />
       ) : (
         <ArrowUpRight
-          size={20}
+          size={19}
           aria-hidden="true"
           className="shrink-0 text-muted transition duration-300 group-hover:text-accent motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
         />
@@ -93,6 +186,8 @@ function ChannelCard({ label, value, href, icon: Icon, external, copyable }) {
     </GlassCard>
   );
 }
+
+// --- Form -------------------------------------------------------------------
 
 // Checkmark that draws itself when the message has been sent.
 function DrawnCheck({ size }) {
@@ -169,13 +264,13 @@ function ContactForm() {
       return;
     }
 
+    const name = values.name.trim();
+    const subject = `Portfolio message from ${name}`;
+
     // No form service configured: hand the message to the visitor's email app.
     if (!FORM_ENDPOINT) {
-      const subject = encodeURIComponent(`Portfolio message from ${values.name.trim()}`);
-      const body = encodeURIComponent(
-        `${values.message.trim()}\n\n${values.name.trim()}\n${values.email.trim()}`,
-      );
-      window.location.href = `mailto:${links.email}?subject=${subject}&body=${body}`;
+      const body = encodeURIComponent(`${values.message.trim()}\n\n${name}\n${values.email.trim()}`);
+      window.location.href = `mailto:${links.email}?subject=${encodeURIComponent(subject)}&body=${body}`;
       return;
     }
 
@@ -190,7 +285,7 @@ function ContactForm() {
       const response = await fetch(FORM_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(values),
+        body: JSON.stringify({ ...values, _subject: subject }),
       });
       if (!response.ok) throw new Error(`Form endpoint responded with ${response.status}`);
       setStatus('success');
@@ -202,11 +297,26 @@ function ContactForm() {
   };
 
   return (
-    <GlassCard className="p-6 sm:p-8">
-      <form ref={formRef} onSubmit={onSubmit} noValidate className="grid gap-5 sm:grid-cols-2">
-        <FormField label={form.nameLabel} autoComplete="name" required {...fieldProps('name')} />
+    <GlassCard className="flex h-full flex-col p-6 sm:p-8">
+      <div className="flex items-center gap-3.5">
+        <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-gradient text-on-accent shadow-button">
+          <MessageSquareText size={20} aria-hidden="true" />
+        </span>
+        <h3 className="text-xl font-semibold text-ink">{form.heading}</h3>
+      </div>
+
+      {/* The message row takes up any spare height so the card lines up with
+          the column beside it. */}
+      <form
+        ref={formRef}
+        onSubmit={onSubmit}
+        noValidate
+        className="mt-7 grid flex-1 gap-5 sm:grid-cols-2 lg:grid-rows-[auto_1fr_auto]"
+      >
+        <FormField label={form.nameLabel} icon={User} autoComplete="name" required {...fieldProps('name')} />
         <FormField
           label={form.emailLabel}
+          icon={AtSign}
           type="email"
           autoComplete="email"
           inputMode="email"
@@ -217,6 +327,10 @@ function ContactForm() {
           label={form.messageLabel}
           multiline
           required
+          maxLength={form.maxLength}
+          placeholder={form.messagePlaceholder}
+          hint={form.maxLength ? `${values.message.length}/${form.maxLength}` : undefined}
+          grow
           className="sm:col-span-2"
           {...fieldProps('message')}
         />
@@ -259,14 +373,19 @@ function ContactForm() {
 export default function Contact() {
   return (
     <Section id="contact" title={contact.title} description={contact.description}>
-      <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
-        <RevealGroup as="ul" className="grid content-start gap-4 lg:col-span-5">
-          {CHANNELS.map((channel) => (
-            <RevealItem as="li" key={channel.label}>
-              <ChannelCard {...channel} />
-            </RevealItem>
-          ))}
-        </RevealGroup>
+      {/* Both columns stretch to the same height; the availability card takes
+          up whatever space the channel cards leave. */}
+      <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
+        <Reveal className="flex flex-col gap-4 lg:col-span-5">
+          <AvailabilityCard />
+          <ul className="grid gap-3">
+            {CHANNELS.map((channel) => (
+              <li key={channel.label}>
+                <ChannelCard {...channel} />
+              </li>
+            ))}
+          </ul>
+        </Reveal>
         <Reveal className="lg:col-span-7">
           <ContactForm />
         </Reveal>

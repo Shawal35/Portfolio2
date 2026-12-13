@@ -1,13 +1,14 @@
 import { sections } from '../../data/portfolio';
+import { cn } from './cn';
 import { Reveal } from './Reveal';
 
 // Eyebrow number and label come from the `sections` list in the data file.
-export default function SectionHeading({ id, title, description }) {
+export default function SectionHeading({ id, title, description, className }) {
   const index = sections.findIndex((section) => section.id === id);
   const number = String(index + 1).padStart(2, '0');
 
   return (
-    <Reveal className="mb-12 max-w-2xl md:mb-16">
+    <Reveal className={cn('mb-12 max-w-2xl md:mb-16', className)}>
       <p className="font-mono text-sm text-accent">
         {number} <span className="text-muted">/</span> {sections[index].label}
       </p>

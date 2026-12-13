@@ -12,9 +12,9 @@
   --c-line: 148 163 184;
   --c-ink: 230 236 245;
   --c-muted: 148 163 184;
-  --c-accent: 34 211 238;
-  --c-accent-2: 139 92 246;
-  --c-warm: 251 191 36;
+  --c-accent: 251 146 60;
+  --c-accent-2: 251 113 133;
+  --c-warm: 250 204 21;
   --c-on-accent: 7 11 20;
   --c-shadow: 0 0 0;
   --grid-alpha: 0.09;
@@ -29,9 +29,9 @@
   --c-line: 71 85 105;
   --c-ink: 11 18 32;
   --c-muted: 71 85 105;
-  --c-accent: 14 116 144;
-  --c-accent-2: 109 40 217;
-  --c-warm: 180 83 9;
+  --c-accent: 194 65 12;
+  --c-accent-2: 190 18 60;
+  --c-warm: 161 98 7;
   --c-on-accent: 255 255 255;
   --c-shadow: 30 41 59;
   --grid-alpha: 0.14;
@@ -140,6 +140,12 @@
     background-size: 28px 28px;
     -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 100%);
     mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 100%);
+  }
+
+  /* Freezes CSS loops inside cards that are scrolled out of view. */
+  .pause-anim,
+  .pause-anim * {
+    animation-play-state: paused !important;
   }
 
   .blob {

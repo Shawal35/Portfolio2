@@ -3,15 +3,15 @@ import { motion } from 'framer-motion';
 import { EASE } from './cn';
 
 const LETTERS = [
-  { d: 'M9 8V40M9 24H29M29 8V40', delay: 0, duration: 0.6 },
   {
-    d: 'M63 15C61 10 56 7 50 7C44 7 40 11 40 16C40 22 46 23 51 24C57 25 63 27 63 33C63 38 58 41 52 41C46 41 41 38 39 33',
-    delay: 0.25,
+    d: 'M33 15C31 10 26 7 20 7C14 7 10 11 10 16C10 22 16 23 21 24C27 25 33 27 33 33C33 38 28 41 22 41C16 41 11 38 9 33',
+    delay: 0,
     duration: 0.7,
   },
+  { d: 'M43 40V8L63 40V8', delay: 0.3, duration: 0.6 },
 ];
 
-// The "HS" monogram. With `animated`, the strokes draw in (used by the preloader).
+// The "SN" monogram. With `animated`, the strokes draw in (used by the preloader).
 export default function LogoMark({ animated = false, className }) {
   const gradientId = useId();
 

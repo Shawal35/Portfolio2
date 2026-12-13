@@ -4,7 +4,7 @@ import LogoMark from '../ui/LogoMark';
 
 const DRAW_MS = 1100; // plus a 0.35s fade-out keeps the intro under 1.5s
 
-// Full-screen intro: the "HS" monogram draws in, then the overlay fades away.
+// Full-screen intro: the "SN" monogram draws in, then the overlay fades away.
 export default function Preloader({ onDone }) {
   useEffect(() => {
     const timer = setTimeout(onDone, DRAW_MS);

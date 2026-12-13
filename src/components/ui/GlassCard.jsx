@@ -1,6 +1,7 @@
 import { cn } from './cn';
 
-// `interactive` adds the lift-and-glow hover used by skill and link cards.
+// `interactive` adds a soft glow on hover. It deliberately does not move the
+// card: transforming a backdrop-blurred layer is expensive on modest laptops.
 export default function GlassCard({
   as: Component = 'div',
   interactive = false,
@@ -13,7 +14,7 @@ export default function GlassCard({
       className={cn(
         'glass',
         interactive &&
-          'transition duration-500 ease-out-expo hover:shadow-glow motion-safe:hover:-translate-y-1.5',
+          'transition-shadow duration-300 hover:shadow-glow',
         className,
       )}
       {...rest}
