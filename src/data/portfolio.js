@@ -470,5 +470,5 @@ export const contact = {
 };
 
 export const footer = {
-  note: 'Designed and built with React, Tailwind CSS and Framer Motion.',
+  note: 'Built with React, Tailwind CSS and Framer Motion',
 };
